@@ -37,7 +37,7 @@ header, main, footer {
 
 /* === Hero === */
 header {
-  padding-top: 140px;
+  padding-top: 120px;
   padding-bottom: 40px;
 }
 header h1 {
@@ -46,16 +46,19 @@ header h1 {
   letter-spacing: -0.02em;
   line-height: 1.2;
 }
-header .affiliation { color: var(--text-sub); margin-top: 8px; }
 
 header .intro { margin-top: 32px; max-width: 36em; }
 header .intro p { font-size: 1.125rem; line-height: 1.8; }
 header .intro p + p { margin-top: 12px; }
 header .intro strong { font-weight: 600; color: var(--accent); }
 
-header nav { display: flex; gap: 16px; margin-top: 32px; }
-header nav a { display: inline-flex; color: var(--text-sub); }
-header nav svg { display: block; }
+header .profile {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  row-gap: 8px;
+  margin-top: 32px;
+}
+header .profile dt { font-size: 0.9rem; color: var(--text-sub); }
 
 /* === 링크 === */
 a {
@@ -73,7 +76,7 @@ a:focus-visible {
 }
 
 /* 본문 링크 밑줄과 글자 선택 색을 포인트 컬러로 */
-main a { text-decoration-color: var(--accent); }
+main a, header a { text-decoration-color: var(--accent); }
 ::selection { background: rgb(105 64 219 / 0.15); }
 
 /* === 섹션 내비게이션 (상단 고정) === */
@@ -107,7 +110,7 @@ main { counter-reset: section; }
 main > section { margin-top: var(--gap-section); }
 
 main > section > h2,
-footer h2 {
+footer h2, header .eyebrow {
   font-size: 1.2rem;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -115,6 +118,9 @@ footer h2 {
   color: var(--text-sub);
   margin-bottom: 40px;
 }
+
+header .eyebrow { margin-bottom: 16px; }
+
 /* 섹션 제목을 상단 메뉴 아래에 고정 (작은 화면) */
 main > section > h2 {
   position: sticky;
@@ -285,7 +291,8 @@ footer p + p { margin-top: 4px; }
 /* === 모바일 === */
 @media (max-width: 600px) {
   :root { --gap-section: 112px; }
-  header { padding-top: 96px; }
+  header { padding-top: 80px; }
+  header .profile { grid-template-columns: 96px 1fr; }
   header h1 { font-size: 2.25rem; }
   .skill { grid-template-columns: 1fr; row-gap: 6px; }
   .skill dd { margin-bottom: 12px; }
@@ -300,6 +307,15 @@ footer p + p { margin-top: 4px; }
 
 /* === 넓은 화면: 섹션 제목을 왼쪽에 고정 === */
 @media (min-width: 1280px) {
+  header { position: relative; }
+  header .eyebrow {
+    position: absolute;
+    left: -200px;
+    top: 120px;
+    width: 200px;
+    margin: 0;
+    font-size: 1rem;
+  }
   html { font-size: 18px; }
   :root { --width: 800px; }
   main > section {
