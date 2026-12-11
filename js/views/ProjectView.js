@@ -1,4 +1,4 @@
-import { tagClass } from './tagColors.js'
+import { tagClass } from './tagColors.js';
 
 /** HTML 요소 구성 **/
 function el(tag, attrs = {}, children = []) {
