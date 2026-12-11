@@ -34,12 +34,25 @@ export class FilterBar {
             this.#input.value = '';
             this.#changed();
         });
-        this.#render();
+        
+        // URL의 ?q=...&tag=...로 시작 조건을 정한다
+        const ignored = this.#filter.load(new URLSearchParams(location.search));
+        if (ignored.length > 0) console.warn('[FilterBar] 모르는 태그를 무시한다', ignored);
+        this.#input.value = this.#filter.query;
+        this.#changed();
     }
 
     /** 조건이 바뀌면 반드시 이 곳을 거친다 **/
     #changed() {
         this.#render();
+        this.#writeUrl();
+    }
+
+    /** 주소창만 바꾼다(replaceState: 뒤로 가기 기록이 쌓이지 않고 해시는 그대로 유지) **/
+    #writeUrl() {
+        const url = new URL(location.href);
+        url.search = this.#filter.toSearchParams().toString();      // 조건 없으면 ?까지 없앤다
+        history.replaceState(null, '', url);
     }
 
     #render() {
