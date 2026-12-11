@@ -39,21 +39,21 @@
                 "content": [
                     [
                         { "text": "스트리밍 vs 가드레일", "href": "https://github.com/ji2nook/CharacterMind_for_Godot/commit/18befb1" },
-                        " — 토큰을 바로 출력하면 금지 키워드가 검사 전에 노출됨. 완성된 응답을 검사한 뒤 출력하고, 늘어난 대기는 타이핑 효과로 보완"
+                        " - 토큰을 바로 출력하면 금지 키워드가 검사 전에 노출됨. 완성된 응답을 검사한 뒤 출력하고, 늘어난 대기는 타이핑 효과로 보완"
                     ],
                     [
                         { "text": "임베딩 경쟁 조건", "href": "https://github.com/ji2nook/CharacterMind_for_Godot/commit/4d351be" },
-                        " — 플레이어·NPC 대사를 연달아 저장하면 두 기억에 같은 임베딩이 들어감. 인코딩 요청을 큐로 직렬화"
+                        " - 플레이어·NPC 대사를 연달아 저장하면 두 기억에 같은 임베딩이 들어감. 인코딩 요청을 큐로 직렬화"
                     ], 
                                         [
                         { "text": "장기 기억 삭제 순서", "href": "https://github.com/ji2nook/CharacterMind_for_Godot/commit/f937177" },
-                        " — 최대치(20개)를 넘기면 새 기억이 바로 지워짐. 추가 순서를 2차 정렬 기준으로 지정"
+                        " - 최대치(20개)를 넘기면 새 기억이 바로 지워짐. 추가 순서를 2차 정렬 기준으로 지정"
                     ]
                 ]
             }
         ],
         "links": [
-            { "text": "Github", "href": "https://github.com/ji2nook/CharacterMind_for_Godot" },
+            { "text": "GitHub", "href": "https://github.com/ji2nook/CharacterMind_for_Godot" },
             { "text": "시연 영상", "href": "https://www.youtube.com/watch?v=IXyk5Yk5PlI" }
         ]
     },
@@ -107,21 +107,21 @@
                 "content": [
                     [
                         { "text": "적응형 스트리밍의 피드백이 항상 버퍼 0", "href": "https://github.com/ji2nook/Adaptive_Streaming_LLM_TTS_for_Games/commit/390c0b3" },
-                        " — 재생한 뒤에 잔량을 보고해서 서버가 매번 긴급 상황으로 판단. 보고 시점을 재생 전으로 옮기고, 끊김 집계를 실제 재생 단계로 이동"
+                        " - 재생한 뒤에 잔량을 보고해서 서버가 매번 긴급 상황으로 판단. 보고 시점을 재생 전으로 옮기고, 끊김 집계를 실제 재생 단계로 이동"
                     ],
                     [
                         { "text": "실제 재생된 음성 품질 평가 오류", "href": "https://github.com/ji2nook/Adaptive_Streaming_LLM_TTS_for_Games/commit/f6fc1a7" },
-                        " — 원본 WAV에는 재생 중 끊김이 반영되지 않아 MOS 점수 측정에 오류 발생. 스피커 출력을 루프백으로 녹음하는 방식 채택"
+                        " - 원본 WAV에는 재생 중 끊김이 반영되지 않아 MOS 점수 측정에 오류 발생. 스피커 출력을 루프백으로 녹음하는 방식 채택"
                     ], 
                                         [
                         { "text": "반복 실험 중 메모리 부족", "href": "https://github.com/ji2nook/Adaptive_Streaming_LLM_TTS_for_Games/commit/a3522f2" },
-                        " — 세션마다 평가 모델을 불러와 4GB 서버가 강제 종료됨. 서버 시작 시 한 번만 로드해 재사용"
+                        " - 세션마다 평가 모델을 불러와 4GB 서버가 강제 종료됨. 서버 시작 시 한 번만 로드해 재사용"
                     ]
                 ]
             }
         ],
         "links": [
-            { "text": "Github", "href": "https://github.com/ji2nook/Adaptive_Streaming_LLM_TTS_for_Games" }
+            { "text": "GitHub", "href": "https://github.com/ji2nook/Adaptive_Streaming_LLM_TTS_for_Games" }
         ]
     },
     {
@@ -159,14 +159,14 @@
                 "content": [
                     [
                         { "text": "레시피 목록 미표시", "href": "https://github.com/ji2nook/God_of_Self_Living_Food#-트러블슈팅" },
-                        " — 파싱이 끝나기 전에 목록 반영 코드가 실행됨. 파싱은 doInBackground(), 화면 반영은 onPostExecute()로 분리"
+                        " - 파싱이 끝나기 전에 목록 반영 코드가 실행됨. 파싱은 doInBackground(), 화면 반영은 onPostExecute()로 분리"
                     ],
-                    "스토어 승인 지연 — 스토어 문의와 APK 직접 배포 준비를 함께 진행, 기한 내 승인 완료"
+                    "스토어 승인 지연 - 스토어 문의와 APK 직접 배포 준비를 함께 진행, 기한 내 승인 완료"
                 ]
             }
         ],
         "links": [
-            { "text": "Github", "href": "https://github.com/ji2nook/God_of_Self_Living_Food" },
+            { "text": "GitHub", "href": "https://github.com/ji2nook/God_of_Self_Living_Food" },
             { "text": "시연 영상", "href": "https://www.youtube.com/watch?v=U0qoGpxHvT4&t=974s" }
         ]
     },
@@ -188,7 +188,7 @@
                 "type": "list",
                 "content": [
                     "5대의 라즈베리파이를 선형 토폴로지로 구성하고, 가운데에 위치한 Pi3를 유일한 중계 노드로 지정",
-                    "메시 네트워크와 정적 라우팅에서 Pi3 파손·전파 방해를 각 5회, Pi1 → Pi5 손실률·RTT 측정 후 비교"
+                    "메시 네트워크와 정적 라우팅에서 Pi3 파손/전파 방해를 각 5회, Pi1에서 Pi5까지의 손실률/RTT 측정 후 비교"
                 ]
             },
             {
@@ -206,14 +206,14 @@
                     "정적 라우팅 - Pi3 파손 후 Pi5 손실 100%, 전파 방해 후 평균 90.4%. 단일 장애 지점 문제를 실측으로 확인",
                     "메시 네트워크 - Pi3 장애 발생에도 손실 0% 유지",
                     [
-                        "한계 - 경로 추적 결과 Pi1 → Pi5 직통(1홉)이었음을 발견. IP 계층 차단 규칙이 L2 중계에는 적용되지 않았음. 메시 네트워크의 측정 결과는 우회 복구 성능이 아니라고 ",
+                        "한계 - 경로 추적 결과 Pi1-Pi5 직통(1홉)이었음을 발견. IP 계층 차단 규칙이 L2 중계에는 적용되지 않았음. 메시 네트워크의 측정 결과는 우회 복구 성능이 아니라고 ",
                         { "text": "README에 정정", "href": "https://github.com/ji2nook/IoT_Mesh_Network_Reliability#-측정-방법과-한계" }
                     ]
                 ]
             }
         ],
         "links": [
-            { "text": "Github", "href": "https://github.com/ji2nook/IoT_Mesh_Network_Reliability" },
+            { "text": "GitHub", "href": "https://github.com/ji2nook/IoT_Mesh_Network_Reliability" },
             { "text": "발표 영상", "href": "https://youtu.be/WFyUBYBqq0Y" }
         ]
     }
