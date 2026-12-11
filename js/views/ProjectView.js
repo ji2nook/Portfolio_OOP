@@ -14,6 +14,20 @@ function inline(content) {
     return content.map(part => (typeof part === 'string' ? part : el('a', { href: part.href }, part.text)));
 }
 
+function renderFigure(figure) {
+    const className = ['shots', figure.layout].filter(Boolean).join(' ');
+    return el('figure', { class: className }, [
+        ...figure.images.map(img => {
+            const attrs = { src: img.src, alt: img.alt };
+            if (img.width) attrs.width = img.width;
+            if (img.height) attrs.height = img.height;
+            attrs.loading = 'lazy';
+            return el('img', attrs);
+        }),
+        figure.caption ? el('figcaption', {}, figure.caption) : null,
+    ]);
+}
+
 /** 섹션 종류별 뷰 구성 (새로운 종류는 여기에 한 줄씩 추가) **/
 const SECTION_RENDERERS = {
     text: content => el('p', {}, inline(content)),
@@ -39,6 +53,7 @@ export class ProjectView {
                 const cls = tagClass(name);
                 return el('li', cls ? { class: cls } : {}, name);
             })),
+            project.figure ? renderFigure(project.figure) : null,
             dl,
             el('p', {}, project.links.map(link => el('a', { href: link.href }, link.text))),
         ]);
