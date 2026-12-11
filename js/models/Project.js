@@ -49,6 +49,18 @@ export class Project {
         return [team, period, this.#note].filter(Boolean).join(' / ');
     }
 
+    /** 검색 및 필터링에 사용할 문자열 수집. 제목/Meta Line/태그/섹션 라벨과 내용 **/
+    searchText() {
+        const plain = line => (typeof line === 'string' ? line : line.map(p => (typeof p === 'string' ? p : p.text)).join(''));
+        const parts = [this.#title, this.metaLine(), ...this.#tags];
+        for (const section of this.#sections) {
+            parts.push(section.label);
+            const lines = section.type === 'text' ? [section.content] : section.content;
+            parts.push(...lines.map(plain));
+        }
+        return parts.join('\n').toLowerCase();
+    }
+
     // ========== 규칙 (내부 전용) ==========
     static #text(value, field) {
         if (typeof value !== 'string' || value.trim() === '') throw new ValidationError(field, '비어 있습니다.');
