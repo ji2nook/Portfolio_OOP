@@ -114,4 +114,23 @@ describe('Project', () => {
             assert.deepEqual([...p.tags], ['Python']);
         });
     });
+
+
+    // ========== 5. 검색 테스트 ==========
+    describe('5. 검색 테스트', () => {
+        test('제목/Meta Line/태그/라벨/본문을 소문자로 모두 수집한다', () => {
+            const text = new Project(valid()).searchText();
+            for (const word of ['샘플', '특이사항', 'python', '개발 계기', '내용']) {
+                assert.ok(text.includes(word), `"${word}" 없음`);
+            }
+        });
+
+        test('본문 속 링크는 텍스트만 수집한다 (주소는 수집하지 않음)', () => {
+            const p = new Project({ ...valid(), sections: [
+                { label: 'A', type: 'list', content: [[{ text: 'TTS 지연', href: 'https://a.com/xyz' }, ' - 해결']] },
+            ] });
+            assert.ok(p.searchText().includes('tts 지연 - 해결'));
+            assert.ok(!p.searchText().includes('a.com'));
+        });
+    });
 });
