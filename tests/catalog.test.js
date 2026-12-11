@@ -57,15 +57,20 @@ describe('ProjectCatalog', () => {
             assert.equal(catalog.snapshot().length, 1);
         });
     });
+
+    describe('태그 목록', () => {
+        test('모든 태그를 처음 나온 순서로 한 번씩, 대소문자만 다르면 처음 기록한 대로', () => {
+            const catalog = ProjectCatalog.fromRaw([
+                { ...raw('a'), tags: ['Python', 'Linux'] },
+                { ...raw('b'), tags: ['python', 'Godot'] },
+            ]);
+            assert.deepEqual(catalog.allTags(), ['Python', 'Linux', 'Godot']);
+        });
+
+        test('수집한 목록을 바꿔도 다음 결과는 그대로 유지된다', () => {
+            const catalog = ProjectCatalog.fromRaw([raw('a')]);
+            catalog.allTags().push('Java');
+            assert.deepEqual(catalog.allTags(), ['Python']);
+        });
+    });
 });
-
-
-
-
-
-
-
-
-
-
-

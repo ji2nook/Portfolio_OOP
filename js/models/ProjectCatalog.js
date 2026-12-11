@@ -30,4 +30,16 @@ export class ProjectCatalog {
     // 내부 Array를 그대로 넘기지 않고 Copy하여 넘김
     snapshot() { return [...this.#projects]; }
     rejections() { return [...this.#rejected]; }
+
+    /** 모든 프로젝트의 태그를 처음 나온 순서로 한 번씩 기록 **/
+    allTags() {
+        const names = new Map();
+        for (const project of this.#projects) {
+            for (const tag of project.tags) {
+                const key = tag.toLowerCase();
+                if (!names.has(key)) names.set(key, tag);
+            }
+        }
+        return [...names.values()];
+    }
 }
