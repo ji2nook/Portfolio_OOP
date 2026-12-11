@@ -62,6 +62,11 @@ describe('Project', () => {
             { label: 'A', type: 'text', content: [{ text: 'x', href: 'http://a.com' }] },
         ] })],
         ['R8 링크 0개',                        'links',                         r => ({ ...r, links: [] })],
+        ['R9 이미지 0개',                      'figure.images',                 r => ({ ...r, figure: { images: [] } })],
+        ['R10 alt가 비어 있음',                'figure.images[0].alt',          r => ({ ...r, figure: { images: [{ src: 'assets/a.png', alt: '' }] } })],
+        ['R11 assets 밖의 경로',               'figure.images[0].src',          r => ({ ...r, figure: { images: [{ src: '../secret.png', alt: 'x' }] } })],
+        ['R12 알 수 없는 layout',              'figure.layout',                 r => ({ ...r, figure: { layout: 'grid', images: [{ src: 'assets/a.png', alt: 'x' }] } })],
+        ['R13 width 29',                       'figure.images[0].width',        r => ({ ...r, figure: { images: [{ src: 'assets/a.png', alt: 'x', width: 29 }] } })],
     ];
 
     describe('2. 거부', () => {
@@ -79,6 +84,7 @@ describe('Project', () => {
         ['R4 시작일과 종료일 같음',              r => ({ ...r, period: { start: '2026-12-01', end: '2026-12-01' } })],
         ['R4 윤년의 2월 29일',                  r => ({ ...r, period: { start: '2024-02-29', end: '2024-03-01' } })],
         ['R7 mailto: 링크',                    r => ({ ...r, links: [{ text: 'E-mail', href: 'mailto:ji2nookdev@gmail.com' }] })],
+        ['R13 width 30',                        r => ({ ...r, figure: { images: [{ src: 'assets/a.png', alt: 'x', width: 30 }] } })],
     ];
 
     describe('3. 허용', () => {
@@ -87,6 +93,9 @@ describe('Project', () => {
                 assert.doesNotThrow(() => new Project(change(valid())));
             });
         }
+        test('R9 figure가 없으면 null (선택 필드)', () => {
+            assert.equal(new Project(valid()).figure, null);
+        });
     });
 
 

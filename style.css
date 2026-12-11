@@ -206,6 +206,29 @@ article > p:last-child {
 .featured dd li + li { margin-top: 6px; }
 .featured dd li::marker { color: var(--text-sub); }
 
+/* === 프로젝트 대표 이미지 === */
+.shots {
+  display: grid;
+  gap: 12px;
+  margin: 24px 0 0;
+  justify-content: center;
+}
+.shots.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.shots.phones { grid-template-columns: repeat(3, minmax(0, 180px)); }
+.shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.shots figcaption {
+  grid-column: 1 / -1;
+  font-size: 0.8rem;
+  color: var(--text-sub);
+  text-align: center;
+}
+
 /* === Result: 3열 구성 === */
 .result-list {
   display: grid;

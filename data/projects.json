@@ -6,6 +6,14 @@
         "period": { "start": "2026-07-28", "end": "2026-08-25" },
         "note": "2026 오픈소스 개발자대회 출품",
         "tags": ["Godot", "GDScript", "llama.cpp", "OpenRouter"],
+        "figure": {
+            "layout": "cols-2",
+            "images": [
+                { "src": "assets/charactermind_alice.png", "alt": "앨리스 캐릭터에게 질문한 대화 화면" },
+                { "src": "assets/charactermind_bob.png", "alt": "같은 질문에 다른 말투로 답한 밥 캐릭터의 대화 화면" }
+            ],
+            "caption": "같은 입력, 다른 페르소나"
+        },
         "sections": [
             {
                 "label": "개발 계기",
@@ -64,6 +72,12 @@
         "period": { "start": "2026-03-01", "end": "2026-10-02" },
         "note": "졸업논문",
         "tags": ["Python", "FastAPI", "WebSocket", "asyncio"],
+        "figure": {
+            "images": [
+                { "src": "assets/streaming_architecture.png", "alt": "서버 구조도", "width": 859, "height": 329 }
+            ],
+            "caption": "서버 구조 - 세 가지 파이프라인과 적응형 컨트롤러"
+        },
         "sections": [
             {
                 "label": "연구 계기",
@@ -131,6 +145,15 @@
         "period": { "start": "2022-05-05", "end": "2022-06-21" },
         "note": "음식 모듈, UI 구성(공동) 담당",
         "tags": ["Java", "Android"],
+        "figure": {
+            "layout": "phones",
+            "images": [
+                { "src": "assets/godofselfliving_leftover.jpeg", "alt": "남은 재료로 검색한 레시피 목록 화면", "width": 361, "height": 643 },
+                { "src": "assets/godofselfliving_recipe.jpeg", "alt": "레시피 상세 화면", "width": 361, "height": 643 },
+                { "src": "assets/godofselfliving_today.jpeg", "alt": "오늘의 추천 메뉴 결과 화면", "width": 361, "height": 643 }
+            ],
+            "caption": "남은 재료 검색 / 레시피 상세 / 오늘의 추천"
+        },
         "sections": [
             {
                 "label": "개발 계기",

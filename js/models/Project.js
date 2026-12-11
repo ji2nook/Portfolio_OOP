@@ -1,9 +1,10 @@
 import { ValidationError } from './ValidationError.js';
 
 const SECTION_TYPES = ['text', 'list'];
+const MIN_IMAGE_SIZE = 30;
 
 export class Project {
-    #id; #title; #team; #period; #note; #tags; #sections; #links;
+    #id; #title; #team; #period; #note; #tags; #sections; #links; #figure;
 
     constructor(raw) {
         if (raw === null || typeof raw !== 'object') throw new ValidationError('(전체)', '객체가 아닙니다.');
@@ -18,6 +19,7 @@ export class Project {
         const tags = Project.#checkTags(raw.tags);
         const sections = Project.#checkSections(raw.sections);
         const links = Project.#checkLinks(raw.links);
+        const figure = raw.figure === undefined ? null : Project.#checkFigure(raw.figure);
 
         // 2. 대입: 모든 검사 통과한 이후에만 수행
         this.#id = id;
@@ -28,6 +30,7 @@ export class Project {
         this.#tags = tags;
         this.#sections = sections;
         this.#links = links;
+        this.#figure = figure;
     }
 
     // ========== 읽기 ==========
@@ -36,6 +39,7 @@ export class Project {
     get tags() { return this.#tags; }
     get sections() { return this.#sections; }
     get links() { return this.#links; }
+    get figure() { return this.#figure; }
 
     /** 출력 예시: "5인 (팀장) / 2022.05.05. ~ 2022.06.21. / 음식 모듈, UI 구성(공동) 담당" **/
     metaLine() {
@@ -144,5 +148,39 @@ export class Project {
             text: Project.#text(link?.text, `links[${i}].text`),
             href: Project.#href(link?.href, `links[${i}].href`),
         })));
+    }
+
+    static #checkFigure(figure) {
+        const LAYOUTS = ['cols-2', 'phones'];
+        if (figure === null || typeof figure !== 'object') throw new ValidationError('figure', '객체가 아닙니다');
+        if (figure.layout !== undefined && !LAYOUTS.includes(figure.layout)) {
+            throw new ValidationError('figure.layout', 'cols-2 / phones만 가능합니다');
+        }
+        if (!Array.isArray(figure.images) || figure.images.length === 0) {
+            throw new ValidationError('figure.images', '이미지가 1개 이상 필요합니다');
+        }
+
+        const images = figure.images.map((img, i) => {
+            const field = `figure.images[${i}]`;
+            const src = Project.#text(img?.src, `${field}.src`);
+            if (!src.startsWith('assets/') || src.includes('..')) {
+                throw new ValidationError(`${field}.src`, 'assets/ 내부에 있는 파일만 가능합니다');
+            }
+            const result = { src, alt: Project.#text(img.alt, `${field}.alt`) };
+            for (const key of ['width', 'height']) {
+                if (img[key] === undefined) continue;
+                if (!Number.isInteger(img[key]) || img[key] < MIN_IMAGE_SIZE) {
+                    throw new ValidationError(`${field}.${key}`, '30 이상의 정수여야 합니다');
+                }
+                result[key] = img[key];
+            }
+            return Object.freeze(result);
+        });
+
+        return Object.freeze({
+            layout: figure.layout ?? null,
+            images: Object.freeze(images),
+            caption: figure.caption === undefined ? '' : Project.#text(figure.caption, 'figure.caption'),
+        });
     }
 }
