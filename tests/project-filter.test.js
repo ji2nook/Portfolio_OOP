@@ -107,4 +107,59 @@ describe('ProjectFilter', () => {
             assert.deepEqual([...f.tags], ['Python', 'Godot']);     // 상태를 유지하는지 확인
         });
     });
+
+    describe('URL', () => {
+        const params = text => new URLSearchParams(text);
+
+        test('U3 조건이 없으면 빈 문자열', () => {
+            assert.equal(new ProjectFilter(TAGS).toSearchParams().toString(), '');
+        });
+
+        test('U4 태그는 누른 순서와 상관없이 목록 순서로 추가된다', () => {
+            const f = new ProjectFilter(TAGS);
+            f.toggleTag('Linux');
+            f.toggleTag('Python');
+            f.setQuery('메시');
+            assert.equal(f.toSearchParams().toString(), 'q=%EB%A9%94%EC%8B%9C&tag=Python&tag=Linux');
+        });
+
+        test('주소에서 읽은 조건이 그대로 적용된다', () => {
+            const f = new ProjectFilter(TAGS);
+            assert.deepEqual(f.load(params('?q=tts&tag=python')), []);
+            assert.equal(f.query, 'tts');
+            assert.deepEqual([...f.tags], ['Python']);
+            assert.deepEqual(ids(f), ['streaming']);
+        });
+
+        test('U1 모르는 태그는 버리고 이름을 반환하며, 나머지 조건은 그대로 적용한다', () => {
+            const f = new ProjectFilter(TAGS);
+            assert.deepEqual(f.load(params('tag=Rust&tag=Linux')), ['Rust']);
+            assert.deepEqual([...f.tags], ['Linux']);
+        });
+
+        test('U2 같은 태그가 여러 번 입력되어도 한 번만 적용한다', () => {
+            const f = new ProjectFilter(TAGS);
+            f.load(params('tag=Python&tag=PYTHON'));
+            assert.deepEqual([...f.tags], ['Python']);
+        });
+
+        test('load는 이전 조건을 덮어쓴다', () => {
+            const f = new ProjectFilter(TAGS);
+            f.toggleTag('Godot');
+            f.setQuery('기억');
+            f.load(params(''));
+            assert.equal(f.isEmpty, true);
+        });
+
+        test('공백이 있는 태그도 쓰고 읽으면 같은 조건이다(왕복)', () => {
+            const tags = ['Raspberry Pi', 'llama.cpp'];
+            const a = new ProjectFilter(tags);
+            a.toggleTag('Raspberry Pi');
+            a.toggleTag('llama.cpp');
+            a.setQuery('재난 상황');
+            const b = new ProjectFilter(tags);
+            b.load(params(a.toSearchParams().toString()));
+            assert.equal(b.toSearchParams().toString(), a.toSearchParams().toString());
+        });
+    });
 });

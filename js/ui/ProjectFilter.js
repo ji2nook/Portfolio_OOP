@@ -58,6 +58,33 @@ export class ProjectFilter {
         return this.#query.toLowerCase().split(/\s+/).every(word => text.includes(word));   // 단어마다 포함
     }
 
+    /** URL 동기화 **/
+    toSearchParams() {
+        const params = new URLSearchParams();
+        if (this.#query) params.set('q', this.#query);
+        for (const tag of this.tags) params.append('tag', tag);
+        return params;
+    }
+
+    /**
+     * 주소의 값으로 조건 전체를 바꾼다. 알 수 없는 태그는 버린 뒤 그 이름을 반환한다.
+     * 생성자처럼 모두 검사한 뒤에 한꺼번에 대입.
+    **/
+    load(params) {
+        const query = (params.get('q') ?? '').trim();
+        const selected = new Set();
+        const ignored = [];
+        for (const name of params.getAll('tag')) {
+            const tag = this.#canonical(name);
+            if (tag === null) ignored.push(name);
+            else selected.add(tag);
+        }
+
+        this.#query = query;
+        this.#selected = selected;
+        return ignored;
+    }
+
     /** 대소문자를 무시하고 목록의 이름으로 변경. 목록에 없으면 null **/
     #canonical(name) {
         if (typeof name !== 'string') return null;
