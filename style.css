@@ -100,7 +100,11 @@ main a, header a { text-decoration-color: var(--accent); }
   gap: 20px;
   padding: 0;
 }
-.site-nav ul a { color: var(--text-sub); }
+.site-nav ul a[aria-current="true"] {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
 
 /* 메뉴로 이동 시 섹션 제목이 내비게이션에 가려지는 현상 방지*/
 main > section, footer { scroll-margin-top: 80px; }
