@@ -2,7 +2,7 @@ import { ProjectFilter } from './ProjectFilter.js';
 import { tagClass } from '../views/tagColors.js';
 
 /**
- * 검색창, 태그 버튼을 생성하고, 입럭 -> ProjectFilter -> 카드 보이기/숨기기를 연결한다.
+ * 검색창, 태그 버튼을 생성하고, 입력 -> ProjectFilter -> 카드 보이기/숨기기를 연결한다.
  * 규칙은 모두 ProjectFilter에서 관리하고, 여기서는 DOM만 다룬다.
  * **/
 export class FilterBar {

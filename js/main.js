@@ -12,7 +12,7 @@ const portfolio = new Portfolio(
 );
 const { entries, tags } = await portfolio.showProjects();
 
-// Filter Bar는 필터링된 프로젝트가 있을 때만
+// Filter Bar는 보여줄 프로젝트가 있을 때만
 if (entries.length > 0) new FilterBar(projectSection, entries, tags).start();
 
 new ScrollSpy(
