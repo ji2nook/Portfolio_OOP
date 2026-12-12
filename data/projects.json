@@ -74,7 +74,7 @@
         "tags": ["Python", "FastAPI", "WebSocket", "asyncio"],
         "figure": {
             "images": [
-                { "src": "assets/streaming_architecture.png", "alt": "서버 구조도", "width": 859, "height": 329 }
+                { "src": "assets/streaming_architecture.png", "alt": "서버 구조도: 실험 알고리즘 파이프라인, 컨트롤러, API 매니저, 측정 로거", "width": 859, "height": 329 }
             ],
             "caption": "서버 구조 - 세 가지 파이프라인과 적응형 컨트롤러"
         },
